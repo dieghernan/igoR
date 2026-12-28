@@ -19,8 +19,8 @@
 #' [igo_year_format3], [state_year_format3] and [igo_dyadic()] for the data
 #' corresponding to each recoding function.
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf requireNamespace("dplyr", quietly = TRUE)
 #' data("igo_year_format3")

@@ -29,8 +29,8 @@
 #'
 #' @family queries
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf requireNamespace("dplyr", quietly = TRUE)
 #' # Return all values.

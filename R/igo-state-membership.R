@@ -25,8 +25,8 @@
 #'
 #' @family membership
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' # Memberships in selected years.

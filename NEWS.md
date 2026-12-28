@@ -10,8 +10,8 @@
 # igoR 1.0.3
 
 - Internal code paths were simplified with AI-assisted refactoring to reduce duplicated result handling, status validation and dyad-year joint membership recoding.
-- `igo_dyadic()` now computes `dyadid` with both state codes, as documented.
 - User-facing messages were revised for clearer wording and consistent argument names.
+- `igo_dyadic()` now computes `dyadid` with both state codes, as documented.
 
 # igoR 1.0.2
 
@@ -65,7 +65,7 @@ First major version of the package.
 
 - Generalized search to ignore case.
 - Additional vignettes are available on the [website](https://dieghernan.github.io/igoR/).
-- `cow_country_codes` is now internal.
+- `cow_country_codes` is now internal and is replaced by `igoR::states2016`.
 - `igo_dyadic()` was added.
 - `igo_members()` was vectorized.
 - `igo_search_states()` was added.

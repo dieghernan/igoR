@@ -90,8 +90,8 @@
 #'
 #' @family membership
 #'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf requireNamespace("dplyr", quietly = TRUE)
 #' usa_esp <- igo_dyadic("USA", "Spain")
