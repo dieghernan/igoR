@@ -69,7 +69,8 @@ igo_recode_dyadic <- function(x) {
     x,
     function(y) {
       yc <- as.character(y)
-      switch(yc,
+      switch(
+        yc,
         "0" = "No Joint Membership",
         "1" = "Joint Full Membership",
         "-9" = "Missing data",
@@ -83,7 +84,16 @@ igo_recode_dyadic <- function(x) {
   factor(coded, levels = levs, exclude = NULL)
 }
 
-# Preserve factor levels while recoding membership values.
+#' Recode membership values using the source data format
+#'
+#' The code `-1` means "State Not System Member" for IGO-year data and
+#' "IGO Not In Existence" for state-year data.
+#'
+#' @inheritParams igo_recode x
+#' @param what The source format, either `"igoyear"` or `"stateyear"`.
+#' @returns A factor with fixed levels, including an `NA` level for missing
+#'   or unrecognized values.
+#' @noRd
 igo_hlp_recode <- function(x, what = "igoyear") {
   nodata <- ifelse(
     what == "igoyear",
@@ -105,7 +115,8 @@ igo_hlp_recode <- function(x, what = "igoyear") {
     x,
     function(y) {
       yc <- as.character(y)
-      switch(yc,
+      switch(
+        yc,
         "0" = "No Membership",
         "1" = "Full Membership",
         "2" = "Associate Membership",

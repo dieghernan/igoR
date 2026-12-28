@@ -16,8 +16,9 @@ igo_search(pattern = NULL, exact = FALSE)
 and identifiers. If \code{NULL}, all IGOs in \link{igo_year_format3} are returned.
 Numeric identifiers are accepted.}
 
-\item{exact}{A logical value. If \code{TRUE}, \code{pattern} is anchored to require a
-complete match.}
+\item{exact}{A logical value. If \code{TRUE}, the function adds \code{^} before
+\code{pattern} and \code{$} after it. Group alternatives in parentheses, as in
+\code{(EU|UN)}, to match complete names or identifiers.}
 }
 \value{
 A \code{\link[base:data.frame]{data.frame}} with IGO identifiers, names and other

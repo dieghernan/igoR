@@ -29,24 +29,24 @@ files from the Correlates of War Project.
 See the \href{https://correlatesofwar.org/data-sets/IGOs/}{Codebook Version 3 IGO Data} for the full reference.
 }
 \description{
-Data on intergovernmental organizations (IGOs) from 1816 to 2014 at the
-IGO-year level. Each row represents one IGO in one year. Years are recorded
-at five-year intervals through 1965 and annually thereafter.
+The data include records for every year from 1816 through 2014. Each row
+represents one intergovernmental organization (IGO) in one year.
 }
 \details{
-Possible values for the status of a state in the IGO are:\tabular{lr}{
+The state columns contain the following membership codes.\tabular{lr}{
    \strong{Category} \tab \strong{Numerical value} \cr
    No Membership \tab 0 \cr
    Full Membership \tab 1 \cr
    Associate Membership \tab 2 \cr
    Observer \tab 3 \cr
    Missing data \tab -9 \cr
-   State Not System Member \tab -1 \cr
 }
 
 
 Use \code{\link[=igo_recode_igoyear]{igo_recode_igoyear()}} to recode the numerical values as
-\link[base:factor]{factors}.
+\link[base:factor]{factors}. The state columns also contain \code{NA} values.
+The recoding function accepts \code{-1} ("State Not System Member"), although
+this code does not occur in the distributed data.
 }
 \note{
 Data distributed with \CRANpkg{igoR}.

@@ -45,6 +45,11 @@
 #' If one state in an IGO is a full member but the other is an associate member
 #' or observer, that IGO is not coded as a joint membership.
 #'
+#' [igo_recode_dyadic()] labels `-1` as "State Not System Member". In the
+#' source data, [state_year_format3], `-1` means "IGO Not In Existence".
+#' If either state has missing data (`-9`), the result is `-9`. Otherwise,
+#' if either state has a code of `-1`, the result is `-1`.
+#'
 #' # Differences from the original data set
 #'
 #' For some IGOs, results differ from the original data set in the coding of
@@ -54,12 +59,12 @@
 #' See [Codebook Version 3 IGO
 #' Data](https://correlatesofwar.org/data-sets/IGOs/).
 #'
-#' @param country1,country2 A state or a vector of states to compare. Each value
-#'   can be any state name or Correlates of War code in [states2024].
+#' @param country1,country2 A state or vector of states to compare. See
+#'   [igo_search_states()] for accepted identifiers and matching rules.
 #' @param year An integer or vector of years to assess.
-#' @param ioname An optional IGO identifier or vector of identifiers. If `NULL`
-#'   (the default), all IGOs are included. Use [igo_search()] to find valid
-#'   identifiers.
+#' @param ioname One or more `ioname` values from [igo_search()]. Matching
+#'   ignores case. If at least one identifier matches, the function skips
+#'   unmatched identifiers. The default (`NULL`) includes all IGOs.
 #'
 #' @returns
 #' A [`data.frame`][base::data.frame] with one row per state pair and year and
@@ -142,7 +147,7 @@ igo_dyadic <- function(country1, country2, year = 1816:2014, ioname = NULL) {
     return(invisible(NULL))
   }
 
-  # Keep one lookup result for each state pair.
+  # Look up each state pair separately before combining matches.
   iter <- seq_len(nrow(base_df))
 
   find_v <- lapply(
@@ -159,11 +164,20 @@ igo_dyadic <- function(country1, country2, year = 1816:2014, ioname = NULL) {
   )
 }
 
+#' Compute joint memberships for one pair of states
+#'
+#' @param iter Row index of the pair in `base_df`.
+#' @param base_df A data frame of distinct pairs with `state1` and `state2`.
+#' @inheritParams igo_dyadic year ioname
+#' @returns A data frame with one row per year with records for both states,
+#'   or `NULL` if a lookup fails.
+#' @noRd
 igo_dyadic_single <- function(iter, base_df, year, ioname) {
   # Limit output to valid IGO columns.
   all_igos <- igoR::state_year_format3
 
-  ioname_ext <- tolower(colnames(all_igos))
+  # Exclude state metadata so matrix conversion preserves numeric codes.
+  ioname_ext <- setdiff(tolower(names(all_igos)), c("ccode", "year", "state"))
   if (!is.null(ioname)) {
     ioname <- unique(tolower(ioname))
     colsel <- match(ioname, ioname_ext)
@@ -189,13 +203,13 @@ igo_dyadic_single <- function(iter, base_df, year, ioname) {
     return(NULL)
   }
 
-  # Build comparable state-by-IGO matrices.
+  # Select records for each state before aligning the years.
   mat1 <- all_igos[all_igos$state == this_iter_df$state1, ]
   if (nrow(mat1) == 0) {
     message(
       "State '",
       this_iter_df$state1,
-      "' was not in the state system in the selected years."
+      "' has no records in `state_year_format3` for the selected years."
     )
     return(NULL)
   }
@@ -204,12 +218,12 @@ igo_dyadic_single <- function(iter, base_df, year, ioname) {
     message(
       "State '",
       this_iter_df$state2,
-      "' was not in the state system in the selected years."
+      "' has no records in `state_year_format3` for the selected years."
     )
     return(NULL)
   }
 
-  # Keep only years where both states are in the state system.
+  # Keep only years with records for both states.
   ress <- table(c(mat1$year, mat2$year))
   fyear <- as.numeric(names(ress[ress == 2]))
 
@@ -257,6 +271,14 @@ igo_dyadic_single <- function(iter, base_df, year, ioname) {
   igo_reset_rows(end_igos)
 }
 
+#' Combine two states' membership codes by year and IGO
+#'
+#' @param mat1,mat2 Numeric matrices or data frames with the same years in
+#'   the same row order and the same IGOs in the same column order.
+#' @returns A numeric matrix with the same dimensions. Missing data (`-9`)
+#'   take precedence over `-1`. For the remaining valid codes, two full
+#'   members yield `1` and every other combination yields `0`.
+#' @noRd
 recode_joint_matrix <- function(mat1, mat2) {
   mat1 <- as.matrix(mat1)
   mat2 <- as.matrix(mat2)

@@ -31,7 +31,7 @@
     Code
       n <- igo_dyadic("USA", "Cuba", 1900)
     Message
-      State 'cuba' was not in the state system in the selected years.
+      State 'cuba' has no records in `state_year_format3` for the selected years.
     Condition
       Warning in `igo_dyadic()`:
       No dyad-year results were found for the supplied arguments.
@@ -70,7 +70,7 @@
     Code
       n <- igo_dyadic("Cuba", "USa", 1900)
     Message
-      State 'cuba' was not in the state system in the selected years.
+      State 'cuba' has no records in `state_year_format3` for the selected years.
     Condition
       Warning in `igo_dyadic()`:
       No dyad-year results were found for the supplied arguments.

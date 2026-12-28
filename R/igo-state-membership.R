@@ -83,7 +83,7 @@ igo_state_membership <- function(
   levls <- igo_status_levels(igo_recode_igoyear)
   igo_warn_invalid_status(status, levls)
 
-  # Keep one lookup result for each matched state.
+  # Look up each state separately before combining matches.
   find_v <- lapply(
     state_names,
     igo_state_mmb_single,
@@ -97,6 +97,12 @@ igo_state_membership <- function(
   )
 }
 
+#' Find IGO memberships for one state
+#'
+#' @param state_names A single `state` identifier from [state_year_format3].
+#' @inheritParams igo_state_membership year status
+#' @returns A data frame of matching IGO-year records or `NULL` if none match.
+#' @noRd
 igo_state_mmb_single <- function(state_names, year, status) {
   state_db <- igoR::state_year_format3
 

@@ -12,8 +12,9 @@ reference.
 igo_state_membership(state, year = NULL, status = "Full Membership")
 }
 \arguments{
-\item{state}{A state name or code, or a vector of names or codes, as
-specified in \link{states2024}.}
+\item{state}{One or more state names, abbreviations, \code{state} identifiers or
+numeric Correlates of War codes from \link{states2024}. Matching ignores case.
+If several states match, the one with the lowest \code{ccode} is returned.}
 
 \item{year}{An integer or vector of years to assess. If \code{NULL}, the latest
 available year for each state is used.}

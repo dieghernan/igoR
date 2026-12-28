@@ -1,3 +1,13 @@
+test_that("multi-year queries preserve membership codes across all IGOs", {
+  series <- igo_dyadic("USA", "Spain")
+  selected <- igo_dyadic("USA", "Spain", 1990, c("UN", "EU", "AAAID", "ARCAL"))
+
+  expect_identical(names(series)[-(1:10)], names(state_year_format3)[-(1:3)])
+  actual <- series[series$year == 1990, names(selected)]
+  row.names(actual) <- NULL
+  expect_identical(actual, selected)
+})
+
 test_that("non-numeric years return NULL with a warning", {
   expect_snapshot(n <- igo_dyadic("USA", "CUBA", year = NULL))
 

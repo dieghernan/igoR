@@ -25,9 +25,8 @@ files from the Correlates of War Project.
 See the \href{https://correlatesofwar.org/data-sets/IGOs/}{Codebook Version 3 IGO Data} for the full reference.
 }
 \description{
-Data on IGO membership from 1816 to 2014 at the country-year level. Each row
-represents one country in one year. Years are recorded at five-year
-intervals through 1965 and annually thereafter.
+The data include IGO membership records for every year from 1816 through
+2014. Each row represents one country in one year.
 }
 \details{
 Possible values for the status of a state in the IGO are:\tabular{lr}{

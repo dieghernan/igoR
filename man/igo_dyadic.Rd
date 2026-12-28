@@ -12,14 +12,14 @@ reference.
 igo_dyadic(country1, country2, year = 1816:2014, ioname = NULL)
 }
 \arguments{
-\item{country1, country2}{A state or a vector of states to compare. Each value
-can be any state name or Correlates of War code in \link{states2024}.}
+\item{country1, country2}{A state or vector of states to compare. See
+\code{\link[=igo_search_states]{igo_search_states()}} for accepted identifiers and matching rules.}
 
 \item{year}{An integer or vector of years to assess.}
 
-\item{ioname}{An optional IGO identifier or vector of identifiers. If \code{NULL}
-(the default), all IGOs are included. Use \code{\link[=igo_search]{igo_search()}} to find valid
-identifiers.}
+\item{ioname}{One or more \code{ioname} values from \code{\link[=igo_search]{igo_search()}}. Matching
+ignores case. If at least one identifier matches, the function skips
+unmatched identifiers. The default (\code{NULL}) includes all IGOs.}
 }
 \value{
 A \code{\link[base:data.frame]{data.frame}} with one row per state pair and year and
@@ -62,6 +62,11 @@ Use \code{\link[=igo_recode_dyadic]{igo_recode_dyadic()}} to recode the numerica
 
 If one state in an IGO is a full member but the other is an associate member
 or observer, that IGO is not coded as a joint membership.
+
+\code{\link[=igo_recode_dyadic]{igo_recode_dyadic()}} labels \code{-1} as "State Not System Member". In the
+source data, \link{state_year_format3}, \code{-1} means "IGO Not In Existence".
+If either state has missing data (\code{-9}), the result is \code{-9}. Otherwise,
+if either state has a code of \code{-1}, the result is \code{-1}.
 }
 \section{Differences from the original data set}{
 For some IGOs, results differ from the original data set in the coding of

@@ -4,9 +4,8 @@
 #' @docType data
 #'
 #' @description
-#' Data on intergovernmental organizations (IGOs) from 1816 to 2014 at the
-#' IGO-year level. Each row represents one IGO in one year. Years are recorded
-#' at five-year intervals through 1965 and annually thereafter.
+#' The data include records for every year from 1816 through 2014. Each row
+#' represents one intergovernmental organization (IGO) in one year.
 #'
 #' @format
 #' A [`data.frame`][base::data.frame] with
@@ -25,16 +24,16 @@
 #' - `version`: Correlates of War version number.
 #'
 #' @details
-#' Possible values for the status of a state in the IGO are:
+#' The state columns contain the following membership codes.
 #'
 #' ```{r, echo=FALSE}
 #'
 #' tb <- data.frame(
 #'   "Category" = c(
 #'     "No Membership", "Full Membership", "Associate Membership",
-#'     "Observer", "Missing data", "State Not System Member"
+#'     "Observer", "Missing data"
 #'   ),
-#'   "Numerical" = c(0, 1, 2, 3, -9, -1)
+#'   "Numerical" = c(0, 1, 2, 3, -9)
 #' )
 #'
 #' knitr::kable(tb, col.names = c("**Category**", "**Numerical value**"))
@@ -42,7 +41,9 @@
 #' ```
 #'
 #' Use [igo_recode_igoyear()] to recode the numerical values as
-#' [factors][base::factor].
+#' [factors][base::factor]. The state columns also contain `NA` values.
+#' The recoding function accepts `-1` ("State Not System Member"), although
+#' this code does not occur in the distributed data.
 #'
 #' @inherit igo_dyadic references
 #'
@@ -93,9 +94,8 @@ NULL
 #' @docType data
 #'
 #' @description
-#' Data on IGO membership from 1816 to 2014 at the country-year level. Each row
-#' represents one country in one year. Years are recorded at five-year
-#' intervals through 1965 and annually thereafter.
+#' The data include IGO membership records for every year from 1816 through
+#' 2014. Each row represents one country in one year.
 #'
 #' @format
 #' A [`data.frame`][base::data.frame] with

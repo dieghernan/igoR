@@ -1,5 +1,7 @@
 # igoR (development version)
 
+- `igo_dyadic()` now computes joint memberships correctly across multiple years when selecting all IGOs and excludes the extra `ccode` and `state` columns from the results.
+
 # igoR 1.1.0
 
 - The minimum required **R** version is now 4.1.0.
@@ -24,7 +26,7 @@
 
 First major version of the package.
 
-- The minimum **R** version required is now 3.6.0. No visible change for users.
+- The minimum required **R** version is now 3.6.0.
 
 # igoR 0.2.1
 
@@ -33,7 +35,7 @@ First major version of the package.
 # igoR 0.2.0
 
 - Refactored internal code without user-visible changes.
-- Updated documentation and basic package maintenance.
+- Updated the documentation and performed routine package maintenance.
 - `igo_dyadic()` now also accepts a vector of states in the `country1` argument.
 - `igo_recode_igoyear()`, `igo_recode_stateyear()` and `igo_recode_dyadic()` are new helper functions for converting numerical membership codes to factor labels.
 

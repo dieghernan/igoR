@@ -46,8 +46,8 @@ and functions for deriving dyad-year joint membership results.
 <div class="callout-body-container callout-body">
 
 This package is stable and maintained on a best-effort basis. I
-currently prioritize **CRAN** compatibility, bug fixes and regressions
-over new features.
+currently prioritize **CRAN** compatibility and fixing bugs, including
+regressions, over adding new features.
 
 </div>
 </div>
@@ -118,14 +118,14 @@ Table 1: IGOs related to sugar
 
 ### IGO members
 
-Extract the members of the [European Economic
-Community](https://en.wikipedia.org/wiki/European_Economic_Community)
-over time.
+Compare full membership in the [European Economic
+Community](https://en.wikipedia.org/wiki/European_Economic_Community) in
+its first and last recorded years.
 
 ``` r
 eec_code <- igo_search("EEC", exact = TRUE)
 
-# Get founding members.
+# Get full members in the first recorded year.
 eec_init <- igo_members(eec_code$ioname, year = eec_code$sdate)
 ```
 

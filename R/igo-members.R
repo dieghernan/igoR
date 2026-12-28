@@ -70,7 +70,7 @@ igo_members <- function(ioname, year = NULL, status = "Full Membership") {
   levls <- igo_status_levels(igo_recode_stateyear)
   igo_warn_invalid_status(status, levls)
 
-  # Keep one lookup result for each IGO identifier.
+  # Look up each IGO separately before combining matches.
   find_v <- lapply(ioname, igo_member_single, year = year, status = status)
 
   igo_bind_results(
@@ -79,6 +79,12 @@ igo_members <- function(ioname, year = NULL, status = "Full Membership") {
   )
 }
 
+#' Find states with the requested membership statuses in one IGO
+#'
+#' @param ioname A single IGO identifier.
+#' @inheritParams igo_members year status
+#' @returns A data frame of matching state-year records or `NULL` if none match.
+#' @noRd
 igo_member_single <- function(ioname, year, status) {
   igo_db <- igoR::igo_year_format3
 
@@ -160,6 +166,12 @@ igo_member_single <- function(ioname, year, status) {
   igo_reset_rows(cntriesend)
 }
 
+#' Prepare state identifiers for lookups
+#'
+#' @param col_names Names of the identifier columns to keep.
+#' @returns Unique combinations of state identifiers sorted by `ccode` before
+#'   column selection. Selecting one column returns a vector.
+#' @noRd
 cow_cntr_codes <- function(col_names = names(igoR::states2024)) {
   df <- unique(igoR::states2024[, c("ccode", "stateabb", "statenme", "state")])
   df <- df[order(df$ccode), ]

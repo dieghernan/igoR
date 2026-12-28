@@ -14,8 +14,9 @@
 #' @param pattern A [regular expression][base::regex] used to match IGO names
 #'   and identifiers. If `NULL`, all IGOs in [igo_year_format3] are returned.
 #'   Numeric identifiers are accepted.
-#' @param exact A logical value. If `TRUE`, `pattern` is anchored to require a
-#'   complete match.
+#' @param exact A logical value. If `TRUE`, the function adds `^` before
+#'   `pattern` and `$` after it. Group alternatives in parentheses, as in
+#'   `(EU|UN)`, to match complete names or identifiers.
 #'
 #' @returns
 #' A [`data.frame`][base::data.frame] with IGO identifiers, names and other
