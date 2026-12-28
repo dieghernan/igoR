@@ -81,8 +81,9 @@ Numeric identifiers are accepted.</p></dd>
 
 
 <dt id="arg-exact">exact<a class="anchor" aria-label="anchor" href="#arg-exact"></a></dt>
-<dd><p>A logical value. If <code>TRUE</code>, <code>pattern</code> is anchored to require a
-complete match.</p></dd>
+<dd><p>A logical value. If <code>TRUE</code>, the function adds <code>^</code> before
+<code>pattern</code> and <code>$</code> after it. Group alternatives in parentheses, as in
+<code>(EU|UN)</code>, to match complete names or identifiers.</p></dd>
 
 </dl></div>
     <div class="section level2">

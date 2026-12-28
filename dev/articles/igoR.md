@@ -92,7 +92,7 @@ theme_igor <- theme(
 ### IGO overview
 
 The following code counts IGOs and states in the Correlates of War (COW)
-system by year. The data cover 1816 to 2014.
+system by year. The IGO-year and state-year data cover 1816 to 2014.
 
 ``` r
 
@@ -707,10 +707,11 @@ ggplot(spain_selected, aes(x = year, y = values)) +
 
 ![Line chart with year on the horizontal axis and the number of full
 joint IGO memberships with Spain on the vertical axis. Four line
-patterns identify China, France, Morocco and the United States, with all
-four series at zero in the displayed results. Vertical lines mark 1939
-and 1978, annotated with the Spanish Civil War and the Constitution of
-Spain. ](igoR_files/figure-html/fig-f5-1.png)
+patterns identify China, France, Morocco and the United States. In 2014,
+Spain shared 93 full memberships with France, 58 with the United States,
+53 with China and 52 with Morocco. Vertical lines mark 1939 and 1978,
+labeled Spanish Civil War and Constitution of Spain, respectively.
+](igoR_files/figure-html/fig-f5-1.png)
 
 Figure 5: Number of IGOs with full joint memberships with Spain
 (selected states), 1816-2014

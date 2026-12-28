@@ -18,8 +18,11 @@ reference.
 
 - state:
 
-  A state name or code, or a vector of names or codes, as specified in
+  One or more state names, abbreviations, `state` identifiers or numeric
+  Correlates of War codes from
   [states2024](https://dieghernan.github.io/igoR/dev/reference/states2024.md).
+  Matching ignores case. If several states match, the one with the
+  lowest `ccode` is returned.
 
 - year:
 

@@ -1,8 +1,7 @@
 # IGO-year membership data
 
-Data on intergovernmental organizations (IGOs) from 1816 to 2014 at the
-IGO-year level. Each row represents one IGO in one year. Years are
-recorded at five-year intervals through 1965 and annually thereafter.
+The data include records for every year from 1816 through 2014. Each row
+represents one intergovernmental organization (IGO) in one year.
 
 ## Format
 
@@ -40,22 +39,24 @@ reference.
 
 ## Details
 
-Possible values for the status of a state in the IGO are:
+The state columns contain the following membership codes.
 
-|                         |                     |
-|-------------------------|---------------------|
-| **Category**            | **Numerical value** |
-| No Membership           | 0                   |
-| Full Membership         | 1                   |
-| Associate Membership    | 2                   |
-| Observer                | 3                   |
-| Missing data            | -9                  |
-| State Not System Member | -1                  |
+|                      |                     |
+|----------------------|---------------------|
+| **Category**         | **Numerical value** |
+| No Membership        | 0                   |
+| Full Membership      | 1                   |
+| Associate Membership | 2                   |
+| Observer             | 3                   |
+| Missing data         | -9                  |
 
 Use
 [`igo_recode_igoyear()`](https://dieghernan.github.io/igoR/dev/reference/igo_recode.md)
 to recode the numerical values as
-[factors](https://rdrr.io/r/base/factor.html).
+[factors](https://rdrr.io/r/base/factor.html). The state columns also
+contain `NA` values. The recoding function accepts `-1` ("State Not
+System Member"), although this code does not occur in the distributed
+data.
 
 ## Note
 

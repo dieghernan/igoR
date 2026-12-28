@@ -120,7 +120,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This package is stable and maintained on a best-effort basis. I currently prioritize <strong>CRAN</strong> compatibility, bug fixes and regressions over new features.</p>
+<p>This package is stable and maintained on a best-effort basis. I currently prioritize <strong>CRAN</strong> compatibility and fixing bugs, including regressions, over adding new features.</p>
 </div>
 </div>
 <div class="section level2">
@@ -286,11 +286,11 @@ Table 1: IGOs related to sugar
 <div class="section level3">
 <h3 id="igo-members">IGO members<a class="anchor" aria-label="anchor" href="#igo-members"></a>
 </h3>
-<p>Extract the members of the <a href="https://en.wikipedia.org/wiki/European_Economic_Community" class="external-link">European Economic Community</a> over time.</p>
+<p>Compare full membership in the <a href="https://en.wikipedia.org/wiki/European_Economic_Community" class="external-link">European Economic Community</a> in its first and last recorded years.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">eec_code</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/igo_search.html">igo_search</a></span><span class="op">(</span><span class="st">"EEC"</span>, exact <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Get founding members.</span></span>
+<span><span class="co"># Get full members in the first recorded year.</span></span>
 <span><span class="va">eec_init</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/igo_members.html">igo_members</a></span><span class="op">(</span><span class="va">eec_code</span><span class="op">$</span><span class="va">ioname</span>, year <span class="op">=</span> <span class="va">eec_code</span><span class="op">$</span><span class="va">sdate</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <colgroup>

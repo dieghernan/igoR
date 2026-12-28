@@ -1,8 +1,7 @@
 # Country-year IGO membership data
 
-Data on IGO membership from 1816 to 2014 at the country-year level. Each
-row represents one country in one year. Years are recorded at five-year
-intervals through 1965 and annually thereafter.
+The data include IGO membership records for every year from 1816 through
+2014. Each row represents one country in one year.
 
 ## Format
 

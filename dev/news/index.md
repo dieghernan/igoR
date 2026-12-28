@@ -2,6 +2,11 @@
 
 ## igoR (development version)
 
+- [`igo_dyadic()`](https://dieghernan.github.io/igoR/dev/reference/igo_dyadic.md)
+  now computes joint memberships correctly across multiple years when
+  selecting all IGOs and excludes the extra `ccode` and `state` columns
+  from the results.
+
 ## igoR 1.1.0
 
 CRAN release: 2026-08-25
@@ -43,8 +48,7 @@ CRAN release: 2026-01-17
 
 First major version of the package.
 
-- The minimum **R** version required is now 3.6.0. No visible change for
-  users.
+- The minimum required **R** version is now 3.6.0.
 
 ## igoR 0.2.1
 
@@ -57,7 +61,7 @@ CRAN release: 2024-12-17
 CRAN release: 2024-02-05
 
 - Refactored internal code without user-visible changes.
-- Updated documentation and basic package maintenance.
+- Updated the documentation and performed routine package maintenance.
 - [`igo_dyadic()`](https://dieghernan.github.io/igoR/dev/reference/igo_dyadic.md)
   now also accepts a vector of states in the `country1` argument.
 - [`igo_recode_igoyear()`](https://dieghernan.github.io/igoR/dev/reference/igo_recode.md),

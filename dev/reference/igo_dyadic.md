@@ -19,9 +19,9 @@ reference.
 
 - country1, country2:
 
-  A state or a vector of states to compare. Each value can be any state
-  name or Correlates of War code in
-  [states2024](https://dieghernan.github.io/igoR/dev/reference/states2024.md).
+  A state or vector of states to compare. See
+  [`igo_search_states()`](https://dieghernan.github.io/igoR/dev/reference/igo_search_states.md)
+  for accepted identifiers and matching rules.
 
 - year:
 
@@ -29,10 +29,11 @@ reference.
 
 - ioname:
 
-  An optional IGO identifier or vector of identifiers. If `NULL` (the
-  default), all IGOs are included. Use
-  [`igo_search()`](https://dieghernan.github.io/igoR/dev/reference/igo_search.md)
-  to find valid identifiers.
+  One or more `ioname` values from
+  [`igo_search()`](https://dieghernan.github.io/igoR/dev/reference/igo_search.md).
+  Matching ignores case. If at least one identifier matches, the
+  function skips unmatched identifiers. The default (`NULL`) includes
+  all IGOs.
 
 ## Value
 
@@ -77,6 +78,13 @@ to recode the numerical values as
 If one state in an IGO is a full member but the other is an associate
 member or observer, that IGO is not coded as a joint membership.
 
+[`igo_recode_dyadic()`](https://dieghernan.github.io/igoR/dev/reference/igo_recode.md)
+labels `-1` as "State Not System Member". In the source data,
+[state_year_format3](https://dieghernan.github.io/igoR/dev/reference/state_year_format3.md),
+`-1` means "IGO Not In Existence". If either state has missing data
+(`-9`), the result is `-9`. Otherwise, if either state has a code of
+`-1`, the result is `-1`.
+
 ## Differences from the original data set
 
 For some IGOs, results differ from the original data set in the coding
@@ -117,10 +125,10 @@ usa_esp <- igo_dyadic("USA", "Spain")
 nrow(usa_esp)
 #> [1] 199
 ncol(usa_esp)
-#> [1] 546
+#> [1] 544
 
 dplyr::tibble(usa_esp)
-#> # A tibble: 199 × 546
+#> # A tibble: 199 × 544
 #>    dyadid ccode1 stateabb1 statenme1    state1 ccode2 stateabb2 statenme2 state2
 #>     <dbl>  <int> <chr>     <chr>        <chr>   <int> <chr>     <chr>     <chr> 
 #>  1   2230      2 USA       United Stat… usa       230 SPN       Spain     spain 
@@ -134,12 +142,12 @@ dplyr::tibble(usa_esp)
 #>  9   2230      2 USA       United Stat… usa       230 SPN       Spain     spain 
 #> 10   2230      2 USA       United Stat… usa       230 SPN       Spain     spain 
 #> # ℹ 189 more rows
-#> # ℹ 537 more variables: year <dbl>, ccode <dbl>, state <dbl>, aaaid <dbl>,
-#> #   aacb <dbl>, aalco <dbl>, aaro <dbl>, aata <dbl>, aatpo <dbl>, abeda <dbl>,
-#> #   abepseac <dbl>, acc <dbl>, acct <dbl>, acdt <dbl>, aci <dbl>, acml <dbl>,
-#> #   acp <dbl>, acpeu <dbl>, acs <dbl>, acso <dbl>, acssrb <dbl>, acu <dbl>,
-#> #   acwl <dbl>, afesd <dbl>, afeximb <dbl>, afgec <dbl>, afpu <dbl>,
-#> #   afrand <dbl>, afristat <dbl>, afspc <dbl>, afte <dbl>, agc <dbl>, …
+#> # ℹ 535 more variables: year <dbl>, aaaid <dbl>, aacb <dbl>, aalco <dbl>,
+#> #   aaro <dbl>, aata <dbl>, aatpo <dbl>, abeda <dbl>, abepseac <dbl>,
+#> #   acc <dbl>, acct <dbl>, acdt <dbl>, aci <dbl>, acml <dbl>, acp <dbl>,
+#> #   acpeu <dbl>, acs <dbl>, acso <dbl>, acssrb <dbl>, acu <dbl>, acwl <dbl>,
+#> #   afesd <dbl>, afeximb <dbl>, afgec <dbl>, afpu <dbl>, afrand <dbl>,
+#> #   afristat <dbl>, afspc <dbl>, afte <dbl>, agc <dbl>, agpundo <dbl>, …
 
 # Use custom arguments.
 custom <- igo_dyadic(

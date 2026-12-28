@@ -25,8 +25,9 @@ reference.
 
 - exact:
 
-  A logical value. If `TRUE`, `pattern` is anchored to require a
-  complete match.
+  A logical value. If `TRUE`, the function adds `^` before `pattern` and
+  `$` after it. Group alternatives in parentheses, as in `(EU|UN)`, to
+  match complete names or identifiers.
 
 ## Value
 
