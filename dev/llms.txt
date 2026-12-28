@@ -47,7 +47,7 @@ install.packages(
 )
 ```
 
-## Basic usage
+## Usage
 
 ### Search for IGOs by name
 
@@ -122,6 +122,14 @@ Table 3: EEC members (1992)
 - **countrycode** package for converting country names and codes across
   systems, including ISO3, Eurostat, World Bank, UN and FIPS/GEC.
 - **dplyr** package for data manipulation.
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/igoR/issues) and see the
+[contributing
+guide](https://dieghernan.github.io/igoR/CONTRIBUTING.html) before
+proposing changes.
 
 ## Citation
 
