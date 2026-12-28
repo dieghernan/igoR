@@ -1,9 +1,5 @@
 url: https://dieghernan.github.io/igoR
 
-figures:
-  dpi: 300
-  fig.retina: 2
-
 development:
   mode: auto
 
@@ -19,6 +15,11 @@ template:
     in_header: >
       <link rel="webmention" href="https://webmention.io/dieghernan.github.io/webmention" />
       <script defer src="https://cloud.umami.is/script.js" data-website-id="c23b83bb-5f33-4256-a5b5-fbc59c1c7ae8"></script>
+
+figures:
+  dpi: 300
+  fig.retina: 2
+
   
 home:
   title: igoR | Intergovernmental organization data in R
@@ -27,6 +28,16 @@ home:
     Organizations Database (version 3), distributed by the Correlates of War
     Project. Includes IGO-year and country-year membership data, state system
     data and functions for deriving dyad-year joint membership results.
+
+authors:
+  Diego Hernangómez:
+    href: https://dieghernan.github.io/
+  The Correlates of War Project:
+    href: https://correlatesofwar.org/
+    html: >
+      <img
+      src='https://correlatesofwar.org/wp-content/uploads/cropped-COW-logo-2025-base-1-300x101.png'
+      width='50' alt='The Correlates of War Project' class='align-middle'>
 
 reference:
 - title: Search IGO and state metadata
@@ -71,13 +82,3 @@ articles:
   navbar: Data
   contents:
   - articles/list-igos
-
-authors:
-  Diego Hernangómez:
-    href: https://dieghernan.github.io/
-  The Correlates of War Project:
-    href: https://correlatesofwar.org/
-    html: >
-      <img
-      src='https://correlatesofwar.org/wp-content/uploads/cropped-COW-logo-2025-base-1-300x101.png'
-      width='50' alt='The Correlates of War Project' class='align-middle'>
