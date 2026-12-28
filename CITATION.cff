@@ -49,15 +49,13 @@ contact:
   email: diego.hernangomezherrero@gmail.com
   orcid: https://orcid.org/0000-0001-8457-4658
 keywords:
-- r
-- igo
 - correlates-of-war
-- intergovernmental-organisations
 - cran
+- igo
 - intergovernmental-organizations
+- r
 - r-package
 - rstats
-- cran-r
 references:
 - type: article
   title: 'Tracking organizations in the world: The Correlates of War IGO Version 3.0

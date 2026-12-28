@@ -39,6 +39,5 @@ Config/testthat/edition: 3
 Copyright: © 2000-2021 by the Correlates of War. See file COPYRIGHTS.
 Encoding: UTF-8
 LazyData: true
-X-schema.org-keywords: r, igo, correlates-of-war,
-    intergovernmental-organisations, cran,
-    intergovernmental-organizations, r-package, rstats, cran-r
+X-schema.org-keywords: correlates-of-war, cran, igo,
+    intergovernmental-organizations, r, r-package, rstats
