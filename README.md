@@ -6,21 +6,19 @@
 
 <!-- badges: start -->
 
-[![CRAN
-status](https://www.r-pkg.org/badges/version/igoR)](https://CRAN.R-project.org/package=igoR)
-[![CRAN
-results](https://badges.cranchecks.info/worst/igoR.svg)](https://cran.r-project.org/web/checks/check_results_igoR.html)
-[![CRAN-Downloads](https://cranlogs.r-pkg.org/badges/grand-total/igoR)](https://cran.r-project.org/package=igoR)
+[![CRAN-status](https://www.r-pkg.org/badges/version/igoR)](https://CRAN.R-project.org/package=igoR)
+[![CRAN-results](https://badges.cranchecks.info/worst/igoR.svg)](https://cran.r-project.org/web/checks/check_results_igoR.html)
+[![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/igoR)](https://cran.r-project.org/package=igoR)
 [![r-universe](https://dieghernan.r-universe.dev/badges/igoR)](https://dieghernan.r-universe.dev/)
 [![R-CMD-check](https://github.com/dieghernan/igoR/actions/workflows/check-full.yaml/badge.svg)](https://github.com/dieghernan/igoR/actions/workflows/check-full.yaml)
 [![codecov](https://codecov.io/gh/dieghernan/igoR/branch/main/graph/badge.svg?token=UH3VLTTTRE)](https://app.codecov.io/gh/dieghernan/igoR)
-[![coveralls](https://coveralls.io/repos/github/dieghernan/igoR/badge.svg)](https://coveralls.io/github/dieghernan/igoR)
-[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/igor/badge)](https://www.codefactor.io/repository/github/dieghernan/igor)
 [![DOI](https://img.shields.io/badge/DOI-10.32614/CRAN.package.igoR-blue)](https://doi.org/10.32614/CRAN.package.igoR)
 [![Project Status: Inactive – The project has reached a stable, usable
 state but is no longer being actively developed, support and maintenance
 will be provided as time
 allows.](https://www.repostatus.org/badges/latest/inactive.svg)](https://www.repostatus.org/#inactive)
+[![coveralls](https://coveralls.io/repos/github/dieghernan/igoR/badge.svg)](https://coveralls.io/github/dieghernan/igoR)
+[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/igor/badge)](https://www.codefactor.io/repository/github/dieghernan/igor)
 [![status](https://tinyverse.netlify.app/status/igoR)](https://CRAN.R-project.org/package=igoR)
 
 <!-- badges: end -->
@@ -85,7 +83,7 @@ install.packages(
 
 </div>
 
-## Basic usage
+## Usage
 
 ### Search for IGOs by name
 
@@ -166,6 +164,14 @@ Table 3: EEC members (1992)
 - **countrycode** package for converting country names and codes across
   systems, including ISO3, Eurostat, World Bank, UN and FIPS/GEC.
 - **dplyr** package for data manipulation.
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/igoR/issues) and see the
+[contributing
+guide](https://dieghernan.github.io/igoR/CONTRIBUTING.html) before
+proposing changes.
 
 ## Citation
 
